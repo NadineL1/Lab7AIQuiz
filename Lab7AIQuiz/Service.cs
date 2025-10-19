@@ -9,16 +9,21 @@ namespace Lab7AIQuiz
 {
     internal class Service
     {
+        // service class with methods 
+
+        // takes the list, check how many questions long the list is,check if list is only one left? print out last one.
+        // else use random class, make a new random number with random.Next between the numbers index 0 and last index of list.
+        // Print out the randomized question & return intex.
         public static int AskQuestions(List<Question>questions)
         {
             int questionsLeft = questions.Count;
-            Random random = new Random();
             if (questionsLeft < 2)
             {
                 Console.WriteLine(questions[0].Query);
             }
             else
             {
+                Random random = new Random();
                 int number = random.Next(0, (questionsLeft-1));
                 Console.Write("Question: " + questions[number].Query);
                 return number;
@@ -26,6 +31,7 @@ namespace Lab7AIQuiz
             return 0;
         }
 
+        // check answers takes the user guess, index number of the Question object(query/answer) and the list. 
         public static bool CheckAnswers(string guess,int number, List<Question> questions)
         {
             bool answer = false;
@@ -40,6 +46,8 @@ namespace Lab7AIQuiz
             }
             return answer;
         }
+
+        // creating out list of question objects, here we create each Question object and set value for query and answer properties, then add to the list. then return list
         public static List<Question> CreateQuestionList()
         {
             List<Question> questions = new List<Question>();
@@ -65,6 +73,8 @@ namespace Lab7AIQuiz
             questions.Add(ten);
             return questions;
         }
+
+        // WinOrLoss method takes points and checks with if statements if user wins or loses.
         public static void WinOrLoss(int points)
         {
             if (points < 4)

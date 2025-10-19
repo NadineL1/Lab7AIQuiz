@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 
 namespace Lab7AIQuiz
 {
+    // class Question, static field for saving points from each guess, Query and corresponding answer and a constructor
     internal class Question
     {
         public static int correctGuesses = 0;

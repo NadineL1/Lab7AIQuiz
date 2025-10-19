@@ -4,6 +4,7 @@
     {
         static void Main()
         {
+            // play the game :)
             Game.QuizGame();
         }
     }
