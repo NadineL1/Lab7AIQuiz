@@ -13,19 +13,18 @@ namespace Lab7AIQuiz
     {
         public static void QuizGame() 
         {
+            Console.WriteLine("Welcome to Quiztime! ");
+            Console.WriteLine("Guess the correct answer to a question, if you are correct you get a point if you guess wrong you loose a point!");
             bool isRunning = true;
             while (isRunning)
             {
-                Console.WriteLine("Welcome to Quiztime! ");
-                Console.WriteLine("Quess the correct answer to a question, if you are correct you get a point if you guess wrong you loose a point!");
-
                 var question = CreateQuestionList();
                 int index= Service.AskQuestions(question);
                
                 string? guess = Console.ReadLine();
                 while(string.IsNullOrWhiteSpace(guess))
                 {
-                    Console.WriteLine("Write your question again");
+                    Console.WriteLine("Write your answer again");
                     guess = Console.ReadLine();
                 }
                 bool IsCorrect= Service.CheckAnswers(guess.Trim().ToLower(), index, question);
@@ -38,7 +37,6 @@ namespace Lab7AIQuiz
                     Question.correctGuesses--;
                 }
                 Console.WriteLine($"You know have {Question.correctGuesses} points!");
-
             }
             
         }
@@ -59,7 +57,7 @@ namespace Lab7AIQuiz
             questions.Add(sixth);
             Question seventh = new("There is a popular game where you quit your job at an evil corporation and start your life over as a farmer when you inherit a farm from your grandpa, what is the name of this game?", "stardew valley");
             questions.Add(seventh);
-            Question eight = new("How many movies are in the Twillight saga?", "4");
+            Question eight = new("How many movies are in the Twillight saga?", "four");
             questions.Add(eight);
             Question nine = new("Which nocturnal animal is linked to wisdom?", "owl");
             questions.Add(nine);

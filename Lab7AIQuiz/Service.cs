@@ -31,7 +31,6 @@ namespace Lab7AIQuiz
             {
                 Console.WriteLine($"Sadly thats wrong, the correct answer is {questions[number].Answer}. -1 points!");
             }
-
             return answer;
         }
     }
