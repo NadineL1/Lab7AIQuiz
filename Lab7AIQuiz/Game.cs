@@ -15,11 +15,21 @@ namespace Lab7AIQuiz
         {
             Console.WriteLine("Welcome to Quiztime! ");
             Console.WriteLine("Guess the correct answer to a question, if you are correct you get a point if you guess wrong you loose a point!");
+            
+            var questions = Service.CreateQuestionList();
+
             bool isRunning = true;
             while (isRunning)
             {
-                var question = CreateQuestionList();
-                int index= Service.AskQuestions(question);
+                int questionsLeft = questions.Count();
+                if (questionsLeft < 1)
+                {
+                    Console.WriteLine("You have now reached the end of this game.");
+                    Service.WinOrLoss(Question.correctGuesses);
+                    Console.ReadKey();
+                    isRunning = false;
+                }
+                int index= Service.AskQuestions(questions);
                
                 string? guess = Console.ReadLine();
                 while(string.IsNullOrWhiteSpace(guess))
@@ -27,7 +37,7 @@ namespace Lab7AIQuiz
                     Console.WriteLine("Write your answer again");
                     guess = Console.ReadLine();
                 }
-                bool IsCorrect= Service.CheckAnswers(guess.Trim().ToLower(), index, question);
+                bool IsCorrect= Service.CheckAnswers(guess.Trim().ToLower(), index, questions);
                 if (IsCorrect)
                 {
                     Question.correctGuesses++;
@@ -37,33 +47,9 @@ namespace Lab7AIQuiz
                     Question.correctGuesses--;
                 }
                 Console.WriteLine($"You know have {Question.correctGuesses} points!");
+                questions.RemoveAt(index);
             }
             
-        }
-        public static List<Question> CreateQuestionList()
-        {
-            List<Question> questions = new List<Question>();
-            Question first = new("How many hours is in a week?", "168");
-            questions.Add(first);
-            Question second = new("What sound does a cat make?", "meow");
-            questions.Add(second);
-            Question third = new("What flavor of coffee is the most popular in fall?", "pumkin spice");
-            questions.Add(third);
-            Question fourth = new("What monster is allergic to garlic?", "vampire");
-            questions.Add(fourth);
-            Question fifth = new("What vegetable was originally used for Jack-o-lantens before pumkins?", "turnip");
-            questions.Add(fifth);
-            Question sixth = new("The bat sleeps ......?", "upside down");
-            questions.Add(sixth);
-            Question seventh = new("There is a popular game where you quit your job at an evil corporation and start your life over as a farmer when you inherit a farm from your grandpa, what is the name of this game?", "stardew valley");
-            questions.Add(seventh);
-            Question eight = new("How many movies are in the Twillight saga?", "four");
-            questions.Add(eight);
-            Question nine = new("Which nocturnal animal is linked to wisdom?", "owl");
-            questions.Add(nine);
-            Question ten = new("What is the name of the three headed dog that guards the realm of the dead?", "cerberus");
-            questions.Add(ten);
-            return questions;
         }
     }
 }
